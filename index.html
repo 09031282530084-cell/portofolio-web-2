@@ -1,0 +1,292 @@
+<!DOCTYPE html>
+<html lang="id">
+<head>
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width, initial-scale=1.0">
+<title>PULSE · BEM Ilmu Keperawatan Universitas Sriwijaya</title>
+<link rel="icon" type="image/png" href="assets/favicon.png">
+<link rel="preconnect" href="https://fonts.googleapis.com">
+<link href="https://fonts.googleapis.com/css2?family=Fraunces:ital,opsz,wght@0,9..144,400;0,9..144,500;0,9..144,600;0,9..144,700;1,9..144,500&family=Inter:wght@400;500;600;700&family=IBM+Plex+Mono:wght@400;500;600&display=swap" rel="stylesheet">
+<link rel="stylesheet" href="css/style.css">
+</head>
+<body>
+
+<header class="letterhead">
+  <div class="letterhead-inner">
+    <div class="brand">
+      <div class="brand-mark brand-logo" id="brandMarkSlot" style="border:none;"></div>
+      <div>
+        <div class="brand-name display">PULSE</div>
+        <div class="brand-sub">BEM Ilmu Keperawatan · Universitas Sriwijaya</div>
+      </div>
+    </div>
+    <nav class="tabs" id="tabs">
+      <button data-page="home" class="active">Beranda</button>
+      <button data-page="buat">Buat Pengaduan</button>
+      <button data-page="cek">Cek Pengaduan</button>
+    </nav>
+    <button class="mobile-nav-toggle" id="navToggle" aria-label="Buka menu"></button>
+  </div>
+</header>
+
+<!-- ============ HOME ============ -->
+<main id="page-home">
+
+  <section class="hero">
+    <div class="seal">
+      <div class="brand-logo" style="position:absolute;inset:34px;width:auto;height:auto;"></div>
+    </div>
+    <div class="hero-grid">
+      <div>
+        <span class="eyebrow">PULSE · Public University, Listening &amp; Student Expression</span>
+        <h1>Bersama <em>Adhinaya</em>: menguat bersama, melangkah bijaksana, berdampak nyata.</h1>
+        <p class="lede">PULSE menjembatani mahasiswa Ilmu Keperawatan dan pengurus BEM. Setiap aspirasi tercatat, mendapat nomor berkas, dan bisa dipantau statusnya secara terbuka sampai ada tindak lanjut.</p>
+        <div class="cta-row">
+          <button class="btn btn-primary" onclick="goPage('buat')">Buat Pengaduan <span id="arrowSlot1"></span></button>
+          <button class="btn btn-ghost" onclick="goPage('cek')">Cek Status</button>
+        </div>
+        <div class="stat-strip">
+          <div><div class="num" id="statMasuk">–</div><div class="lbl">Aspirasi masuk</div></div>
+          <div><div class="num" id="statSelesai">–</div><div class="lbl">% terselesaikan</div></div>
+          <div><div class="num">2 hari</div><div class="lbl">Rata-rata respons</div></div>
+        </div>
+      </div>
+      <div class="ticket">
+        <div class="label" id="ticketLabelSlot">Contoh tiket pengaduan</div>
+        <div class="code mono">PLS-7QK21F</div>
+        <div class="ticket-perf">
+          <div class="row"><span>Kategori</span><span>Fasilitas Kampus</span></div>
+          <div class="row"><span>Diajukan</span><span>2 hari lalu</span></div>
+          <div class="row"><span>Status</span><span class="status-pill status-diproses">Diproses</span></div>
+        </div>
+      </div>
+    </div>
+  </section>
+
+  <div class="divider"></div>
+  <section class="section-pad">
+    <span class="kicker">Statistik terbuka</span>
+    <div class="section-head">
+      <h2>Sebaran aspirasi per kategori.</h2>
+      <p>Diperbarui otomatis berdasarkan laporan yang masuk, supaya semua orang bisa melihat isu apa yang paling sering muncul.</p>
+    </div>
+    <div class="catbar-list" id="catbarList"></div>
+  </section>
+
+  <div class="divider"></div>
+  <section class="section-pad">
+    <span class="kicker">Tentang PULSE</span>
+    <div class="section-head">
+      <h2>Nomor berkas untuk setiap laporan yang masuk.</h2>
+      <p>Laporan yang masuk tidak hilang di tengah jalan karena setiap aspirasi dapat nomor berkas sendiri. Mahasiswa bisa memantau prosesnya, pengurus BEM menindaklanjuti dengan data yang sama.</p>
+    </div>
+    <div class="dossier-grid">
+      <div class="dossier-card"><div class="idx mono">01 · ALUR</div><h3>Pengaduan terstruktur</h3><p>Formulir mengelompokkan laporan per kategori sejak awal, jadi langsung sampai ke divisi penanggung jawab.</p></div>
+      <div class="dossier-card"><div class="idx mono">02 · PANTAU</div><h3>Pelacakan mandiri</h3><p>Nomor berkas unik memungkinkan siapa pun memeriksa status laporannya sendiri, kapan saja.</p></div>
+      <div class="dossier-card"><div class="idx mono">03 · AMAN</div><h3>Verifikasi email &amp; OTP</h3><p>Identitas pelapor diverifikasi lewat email tanpa mengorbankan opsi untuk melapor secara anonim.</p></div>
+      <div class="dossier-card"><div class="idx mono">04 · TERBUKA</div><h3>Data yang bisa dilihat</h3><p>Jumlah aspirasi masuk dan tingkat penyelesaian ditampilkan terbuka di beranda, bisa dilihat siapa saja.</p></div>
+    </div>
+  </section>
+
+  <div class="divider"></div>
+  <section class="section-pad">
+    <span class="kicker">Cara kerja</span>
+    <div class="section-head"><h2>Empat langkah, dari keluhan sampai selesai.</h2></div>
+    <div class="steps">
+      <div class="step"><div class="stamp">01</div><h3>Tulis aspirasi</h3><p>Pilih kategori, isi kronologi, dan tentukan apakah identitas ditampilkan atau disembunyikan.</p></div>
+      <div class="step"><div class="stamp">02</div><h3>Verifikasi &amp; kirim</h3><p>Konfirmasi lewat kode OTP ke email, lalu dapatkan nomor berkas sebagai bukti pengajuan.</p></div>
+      <div class="step"><div class="stamp">03</div><h3>Pantau status</h3><p>Masukkan nomor berkas di halaman Cek Pengaduan untuk melihat perkembangan penanganannya.</p></div>
+      <div class="step"><div class="stamp">04</div><h3>Tindak lanjut</h3><p>Divisi terkait memberi keterangan atau solusi, dan status berkas ditandai selesai.</p></div>
+    </div>
+  </section>
+
+  <div class="divider"></div>
+  <section class="section-pad">
+    <span class="kicker">Kata mereka</span>
+    <div class="memo-grid">
+      <div class="memo" style="border-left-color:#1a8a8a;"><p>"Aku sempat ragu lapor soal jadwal praktik yang bentrok, ternyata prosesnya jelas dan ada nomor berkasnya."</p><div class="attr">Mahasiswa Tingkat 2</div><div class="role">Pelapor kategori akademik</div></div>
+      <div class="memo" style="border-left-color:#1c548a;"><p>"Sistemnya bikin kami di divisi jadi lebih rapi menindaklanjuti, nggak ada laporan yang kelewat lagi."</p><div class="attr">Pengurus BEM</div><div class="role">Divisi Sarana &amp; Prasarana</div></div>
+      <div class="memo" style="border-left-color:#243c9c;"><p>"Untuk kasus sensitif, jalur anonim dan verifikasinya bikin mahasiswa lebih berani bicara."</p><div class="attr">Anggota Satgas</div><div class="role">PPKS</div></div>
+    </div>
+  </section>
+
+  <div class="divider"></div>
+  <section class="section-pad">
+    <span class="kicker">Pertanyaan umum</span>
+    <div class="section-head"><h2>Yang sering ditanyakan.</h2></div>
+    <div id="faqList"></div>
+  </section>
+
+  <div class="divider"></div>
+  <section class="section-pad">
+    <span class="kicker">Penanggung jawab</span>
+    <div class="section-head">
+      <h2>Setiap kategori, divisi yang jelas menanganinya.</h2>
+    </div>
+    <div class="div-grid" id="divGrid"></div>
+  </section>
+
+  <div class="divider"></div>
+  <section class="section-pad" style="padding-top:0;">
+    <span class="kicker">Pilih layanan</span>
+    <div class="windows">
+      <div class="window">
+        <div class="wnum mono">LOKET 01</div>
+        <h3>Buat Pengaduan</h3>
+        <p>Sampaikan aspirasi, keluhan, atau laporan baru. Identitas Anda diverifikasi tapi tidak wajib ditampilkan.</p>
+        <a class="link" href="#" onclick="goPage('buat');return false;">Mulai ajukan <span id="arrowSlot2"></span></a>
+      </div>
+      <div class="window" style="border-top:1px solid var(--ink);">
+        <div class="wnum mono">LOKET 02</div>
+        <h3>Cek Pengaduan</h3>
+        <p>Masukkan nomor berkas untuk melihat status dan tindak lanjut atas laporan yang sudah diajukan.</p>
+        <a class="link" href="#" onclick="goPage('cek');return false;">Lacak berkas <span id="arrowSlot3"></span></a>
+      </div>
+    </div>
+  </section>
+
+  <footer>
+    <div class="footer-inner">
+      <div>
+        <div style="display:flex;align-items:center;gap:9px;margin-bottom:2px;">
+          <div class="brand-logo" style="width:26px;height:26px;"></div>
+          <div class="brand-name display" style="color:#fff;font-size:18px;">PULSE</div>
+        </div>
+        <div style="font-size:11px;color:#8891b5;letter-spacing:.04em;margin-bottom:12px;">Public University, Listening &amp; Student Expression</div>
+        <p>Kanal aspirasi dan pengaduan mahasiswa BEM Ilmu Keperawatan Universitas Sriwijaya. Setiap suara punya nomor berkas, bukan sekadar pesan yang lewat.</p>
+      </div>
+      <div>
+        <h4>Navigasi</h4>
+        <ul>
+          <li><a href="#" onclick="goPage('home');return false;">Beranda</a></li>
+          <li><a href="#" onclick="goPage('buat');return false;">Buat Pengaduan</a></li>
+          <li><a href="#" onclick="goPage('cek');return false;">Cek Pengaduan</a></li>
+        </ul>
+        <h4 style="margin-top:18px;">Kontak</h4>
+        <ul>
+          <li>pulse@bemkeperawatan.unsri.ac.id</li>
+          <li>Sekretariat BEM Ilmu Keperawatan UNSRI</li>
+        </ul>
+      </div>
+      <div>
+        <h4>Jam Layanan</h4>
+        <table class="hours-table">
+          <tr><td>Senin–Jumat</td><td>08.00–16.00</td></tr>
+          <tr><td>Sabtu–Minggu</td><td>Tutup</td></tr>
+          <tr><td>Laporan PPKS</td><td>24 jam</td></tr>
+        </table>
+      </div>
+    </div>
+    <div class="footer-bottom">PULSE untuk BEM Ilmu Keperawatan Universitas Sriwijaya. Contoh tampilan, sesuaikan kontak resmi sebelum dipublikasikan.</div>
+  </footer>
+</main>
+
+<!-- ============ BUAT PENGADUAN ============ -->
+<main id="page-buat" class="hidden">
+
+  <div id="buat-categories">
+    <div class="page-head">
+      <span class="kicker" style="justify-content:center;">Buat Pengaduan</span>
+      <h1 class="display">Pilih jenis pengaduan</h1>
+      <p>Pilih kategori yang paling sesuai agar laporan Anda langsung ditangani divisi yang tepat.</p>
+    </div>
+    <div class="cat-grid" id="catGrid"></div>
+  </div>
+
+  <div id="buat-form" class="hidden">
+    <div class="form-wrap">
+      <a href="#" class="back-link" onclick="backToCategories();return false;"><span id="arrowBackSlot"></span> Ganti kategori</a>
+
+      <div id="stepVerify" class="form-card">
+        <h2 id="verifyTitle">Verifikasi Email</h2>
+        <p class="sub">Masukkan email Anda untuk menerima kode OTP sebagai langkah verifikasi sebelum mengisi pengaduan.</p>
+        <div class="field">
+          <label for="emailInput">Email Pelapor</label>
+          <input type="email" id="emailInput" placeholder="nama@kampus.ac.id">
+          <div class="err" id="emailErr">Masukkan alamat email yang valid.</div>
+        </div>
+        <div id="otpSentBox" class="hidden">
+          <div class="otp-box"><span>Kode OTP (simulasi, versi produksi akan mengirim ke email): <strong id="otpShown"></strong></span></div>
+          <div class="field">
+            <label for="otpInput">Kode OTP</label>
+            <input type="text" id="otpInput" placeholder="6 digit kode" inputmode="numeric">
+            <div class="err" id="otpErr">Kode OTP tidak sesuai.</div>
+          </div>
+        </div>
+        <div class="cta-row" style="margin-top:6px;">
+          <button class="btn btn-primary" id="btnSendOtp" onclick="sendOtp()">Kirim Kode OTP</button>
+          <button class="btn btn-primary hidden" id="btnVerifyOtp" onclick="verifyOtp()">Verifikasi &amp; Lanjutkan</button>
+        </div>
+      </div>
+
+      <div id="stepForm" class="form-card hidden">
+        <h2>Detail Pengaduan</h2>
+        <p class="sub" id="formSub"></p>
+        <div class="field">
+          <label for="judulInput">Judul singkat</label>
+          <input type="text" id="judulInput" placeholder="mis. Jadwal praktik klinik bentrok dengan kuliah">
+        </div>
+        <div class="field">
+          <label for="deskInput">Kronologi / deskripsi <span class="count" id="charCount">0/600</span></label>
+          <textarea id="deskInput" maxlength="600" placeholder="Jelaskan kejadian sedetail mungkin: kapan, di mana, dan pihak yang terlibat."></textarea>
+        </div>
+        <label class="checkline">
+          <input type="checkbox" id="anonInput">
+          <span>Ajukan sebagai <strong>anonim</strong>. Nama dan email tidak ditampilkan ke publik, hanya dipakai untuk verifikasi internal.</span>
+        </label>
+        <div class="err" id="formErr">Judul dan deskripsi wajib diisi.</div>
+        <div class="cta-row">
+          <button class="btn btn-primary" id="btnSubmit" onclick="submitPengaduan()">Kirim Pengaduan</button>
+        </div>
+      </div>
+    </div>
+  </div>
+
+  <div id="buat-confirm" class="hidden confirm-wrap">
+    <span class="kicker" style="justify-content:center;">Terkirim</span>
+    <h1 class="display" style="font-size:27px;">Berkas Anda telah tercatat</h1>
+    <p style="color:var(--slate);margin-top:9px;">Simpan nomor berkas berikut untuk memantau status pengaduan.</p>
+    <div class="ticket">
+      <div class="label">
+        <span>Nomor berkas</span>
+        <button class="copy-btn" onclick="copyText(document.getElementById('confirmCode').textContent,this)"><span id="copyIconSlot"></span> Salin</button>
+      </div>
+      <div class="code mono" id="confirmCode"></div>
+      <div class="ticket-perf">
+        <div class="row"><span>Kategori</span><span id="confirmCat"></span></div>
+        <div class="row"><span>Status</span><span class="status-pill status-masuk">Masuk</span></div>
+      </div>
+    </div>
+    <div class="cta-row" style="margin-top:24px;justify-content:center;">
+      <button class="btn btn-ghost" onclick="goPage('cek')">Lacak berkas ini</button>
+      <button class="btn btn-primary" onclick="goPage('home')">Kembali ke Beranda</button>
+    </div>
+  </div>
+</main>
+
+<!-- ============ CEK PENGADUAN ============ -->
+<main id="page-cek" class="hidden">
+  <div class="page-head">
+    <span class="kicker" style="justify-content:center;">Cek Pengaduan</span>
+    <h1 class="display">Lacak berkas Anda</h1>
+    <p>Masukkan nomor berkas yang Anda terima saat mengajukan pengaduan.</p>
+  </div>
+  <div class="lookup-wrap">
+    <div class="lookup-row">
+      <input type="text" id="trackInput" placeholder="PLS-XXXXXX" maxlength="10">
+      <button onclick="lookupTracking()"><span id="searchIconSlot"></span> Cari</button>
+    </div>
+    <div class="err" id="trackErr" style="margin-top:8px;">Nomor berkas tidak ditemukan. Periksa kembali penulisannya.</div>
+  </div>
+  <div class="mine-box hidden" id="mineBox">
+    <div class="lbl">Berkas saya di perangkat ini</div>
+    <div class="chips" id="mineChips"></div>
+  </div>
+  <div class="result-wrap" id="resultWrap"></div>
+</main>
+
+<div id="toastHost"></div>
+
+<script src="js/script.js" defer></script>
+</body>
+</html>
